@@ -647,3 +647,7 @@ After Eric applied the SQL and reported expected counts, Codex reused the existi
 ### Repository README refresh — December 1, 2026
 
 At Eric’s request before Lab 6 merge, Codex replaced the stale Lab 2-era overview with current setup, Node requirement, features, lab/evidence links, security limits and accurate individual attribution. Lab 6 is explicitly pending merge/production UI verification. Eric supplied a SQL Editor count of one for the repeated hosted impression event; evidence records this as user-reported, not an independent privileged read. No keys or environment files were included.
+
+### Sponsor eligibility audit follow-up — December 1, 2026
+
+Eric supplied an audit requesting exact query, dataset trace, URL/error tests and disclosure DOM. Codex found the supplied tier/distance/impressions ranking does not match the documented numeric priority/ZIP/stable-ID selector, and explicitly retained the instructor question rather than inventing a tier mapping. The submission records raw-input house fallback and a separately labeled normalized equal-priority A-wins example, including the pending-status batch limitation. Codex added React useId/aria-describedby to associate each link with its visible Sponsored disclosure, tested the accessible description, and asserted exact 400 caller-URL and 503 stored-URL response bodies. All 78 tests, 28 focused Lab 6 tests, 10 compiled browser tests, lint and build/TypeScript passed. No hosted database changes, new AI-tool runs or production deployment are claimed.

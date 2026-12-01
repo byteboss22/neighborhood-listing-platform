@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { sponsorDecisionSchema } from "@/schemas/sponsorTransport";
 import type { SponsorDecision } from "@/lib/selectSponsor";
 
 export default function SponsorPlacement({ propertyId, propertyTitle, placement }: { propertyId: string; propertyTitle: string; placement: "property-card" | "property-detail" }) {
   const [state, setState] = useState<SponsorDecision | "loading" | "error">("loading");
   const region = useRef<HTMLElement>(null);
+  const disclosureId = useId();
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -42,9 +43,10 @@ export default function SponsorPlacement({ propertyId, propertyTitle, placement 
       : state === "error" ? <p role="status">Local sponsor information is temporarily unavailable.</p>
       : state.kind === "house" ? <p>{state.message}</p>
       : <>
-        <p className="text-sm font-semibold uppercase tracking-wide">Sponsored</p>
+        <p id={disclosureId} className="text-sm font-semibold uppercase tracking-wide">Sponsored</p>
         <p className="mt-2 font-semibold">{state.business_name}</p>
         <a className="mt-2 inline-block underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
+          aria-describedby={disclosureId}
           rel="noreferrer" href={`/api/sponsor-click?${new URLSearchParams({ property_id: propertyId, placement, sponsor_id: state.sponsor_id })}`}>
           Visit {state.business_name}
         </a>

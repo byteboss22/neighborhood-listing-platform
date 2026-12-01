@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-01",
+  "branch": "fix/lab6-audit-evidence",
+  "full_tests": {
+    "passed": 78,
+    "failed": 0
+  },
+  "focused_lab6_tests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "production_browser_tests": {
+    "passed": 10,
+    "failed": 0,
+    "external_http": "mocked"
+  },
+  "lint": "passed",
+  "build_including_typescript": "passed",
+  "checked_http_errors": {
+    "caller_url": {
+      "status": 400,
+      "body": {
+        "error": "Invalid sponsor link."
+      }
+    },
+    "invalid_stored_url": {
+      "status": 503,
+      "body": {
+        "error": "Service temporarily unavailable."
+      },
+      "location": null
+    }
+  },
+  "accessible_link_description": "Sponsored; browser assertion passed",
+  "dataset_limit": "No tier/distance/impression ranking implemented; supplied dataset lacks required selector fields. Raw dataset returns house; illustrative equal-priority normalized approved rows choose sponsor-a.",
+  "production_status": "Follow-up not merged or deployed by this task"
+}

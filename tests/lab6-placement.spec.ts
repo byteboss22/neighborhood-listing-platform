@@ -29,6 +29,9 @@ test("three fictional properties render disclosed ZIP/radius sponsors and a neut
   for (const event of events) expect(Object.keys(event).sort()).toEqual(["event_id", "placement", "property_id", "sponsor_id"]);
   const link = first.getByRole("link");
   await expect(link).toHaveAttribute("href", /\/api\/sponsor-click\?.*sponsor_id=example-maintenance/);
+  await expect(link).toHaveAccessibleDescription("Sponsored");
+  const disclosureId = await first.getByText("Sponsored", { exact: true }).getAttribute("id");
+  await expect(link).toHaveAttribute("aria-describedby", disclosureId!);
   await link.focus();
   await expect(link).toBeFocused();
   expect(await link.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
