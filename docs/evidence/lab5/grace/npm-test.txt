@@ -1,0 +1,88 @@
+npm notice run neighborhood-listing-platform-lab@0.1.0 tes
+npm notice run node --conditions=react-server --import tsx --test tests/*.test.ts
+✔ strict runtime contract rejects absent, malformed, extra and PostgreSQL-overflow values (3.7318ms)
+▶ actual route handlers through Supabase SDK with a mocked network boundary
+  ✔ GET uses anonymous approved-only public-column query (48.1697ms)
+  ✔ 400 structured errors and malformed JSON do not reach database (3.8156ms)
+  ✔ missing/invalid user returns 401 (3.6224ms)
+  ✔ client, admin-profile-only and absent profile return 403 (6.9057ms)
+  ✔ provider and merchant insert their own draft, returning persisted row/201 (10.9024ms)
+  ✔ database RLS denial is safe 403; database failure is safe 503 (6.1069ms)
+  ✔ public booking inserts without selecting/echoing client contact information (6.8952ms)
+  ✔ missing server configuration fails closed with safe response (0.4954ms)
+✔ actual route handlers through Supabase SDK with a mocked network boundary (89.5071ms)
+✔ client escalation audit targets the authenticated profile and confirms unchanged role (60.7873ms)
+✔ client escalation audit does not accept an unrelated safe-update error as authorization proof (4.692ms)
+✔ client escalation audit rejects a changed role even after a denial response (3.0569ms)
+✔ live boundary accepts empty/no-sponsor results and rejects private fields, invalid data and duplicate amenities (10.893ms)
+✔ Lab 5 routes bind ownership to verified Auth, use anonymous public projection and keep errors safe (77.0831ms)
+✔ Lab 5 clean rebuild, fictional seed and baseline PostgreSQL access boundaries (2555.5645ms)
+✔ Lab 5 leaves every original midterm table catalog contract unchanged (2409.6999ms)
+✔ owners, clients, and operators stay within Lab 5 ownership and lifecycle boundaries (1458.1722ms)
+✔ public and authenticated readers cannot select owner or moderation metadata (1341.0463ms)
+✖ public listing grants do not expose creation timestamps directly (1302.8137ms)
+✔ inquiry HTTP payloads cannot choose requester identity or database metadata (20.869ms)
+✔ student-supplied AI Studio generation preserves source facts and passes both validators before UI mapping (11.6935ms)
+✔ five fictional records validate through both Zod and exported JSON Schema (0.5012ms)
+✔ missing-id fails for the expected path in Zod and JSON Schema (2.2552ms)
+✔ negative-price fails for the expected path in Zod and JSON Schema (1.6184ms)
+✔ bad-zip fails for the expected path in Zod and JSON Schema (1.321ms)
+✔ unknown-property-field fails for the expected path in Zod and JSON Schema (1.3068ms)
+✔ unknown fields are rejected at root, address and sponsor boundaries (1.4426ms)
+✔ duplicate property and sponsor primary keys are denied (1.0731ms)
+✔ cent prices agree between Zod and configured Ajv without accepting sub-cent prices (3.9935ms)
+✔ missing sponsor reference and repeated relationship are denied (0.7738ms)
+✔ amenities use controlled values with no repeated membership (0.8053ms)
+✔ zero rent and studio bedrooms are valid; negative dimensions are denied (1.2518ms)
+✔ US ZIP values retain leading zeroes and support ZIP+4 (2.0346ms)
+✔ price precision, fractional bedrooms and unsupported units fail (1.9186ms)
+✔ local image allowlist and fictional HTTPS destinations reject unsafe URLs (1.8987ms)
+✔ invalid source data fails closed before any property reaches the UI (0.7153ms)
+✔ malformed containers and whitespace-only facts fail safely (0.7673ms)
+✔ password validation retries short/mismatched input before returning a confirmed 12-character password (2.4299ms)
+✔ password input cancellation propagates without returning a password (0.9124ms)
+▶ migration rebuild and PostgreSQL RLS positive/negative authorization matrix
+  ✔ all five tables have RLS enabled (8.4009ms)
+  ✔ anonymous sees approved services, active categories and approved mappings only (9.9194ms)
+  ✔ anonymous may insert a booking but sees no bookings, including its own (1.889ms)
+  ✔ provider owns draft/suspended CRUD; other-provider, pending/live writes denied (31.3767ms)
+  ✔ provider reads only bookings for its services; merchant is equivalent (6.779ms)
+  ✔ client can book but cannot read bookings or create services/escalate role (9.9242ms)
+  ✔ admin profile alone has no elevation; trusted service_role has oversight of all five tables (13.3456ms)
+  ✔ database rejects invalid checks, duplicate mappings and missing foreign keys (12.1932ms)
+  ✔ category/service cascading deletes and auth-user cascade with provider RESTRICT (10.2773ms)
+✔ migration rebuild and PostgreSQL RLS positive/negative authorization matrix (2402.5825ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 49
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7473.9033
+
+✖ failing tests:
+
+test at tests\lab5-grace-security.test.ts:95:732
+✖ public listing grants do not expose creation timestamps directly (1302.8137ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'anon:properties',
+  +   'anon:sponsors',
+  +   'authenticated:properties',
+  +   'authenticated:sponsors'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<workspace>\tests\lab5-grace-security.test.ts:397:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'anon:properties', 'anon:sponsors', 'authenticated:properties', 'authenticated:sponsors' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

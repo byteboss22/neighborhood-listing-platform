@@ -1,0 +1,39 @@
+✔ Lab 5 leaves every original midterm table catalog contract unchanged (2541.6906ms)
+✔ owners, clients, and operators stay within Lab 5 ownership and lifecycle boundaries (1577.0107ms)
+✔ public and authenticated readers cannot select owner or moderation metadata (1341.0985ms)
+✖ public listing grants do not expose creation timestamps directly (1369.2547ms)
+✔ inquiry HTTP payloads cannot choose requester identity or database metadata (27.5469ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7500.5646
+
+✖ failing tests:
+
+test at tests\lab5-grace-security.test.ts:95:732
+✖ public listing grants do not expose creation timestamps directly (1369.2547ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'anon:properties',
+  +   'anon:sponsors',
+  +   'authenticated:properties',
+  +   'authenticated:sponsors'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (<workspace>\tests\lab5-grace-security.test.ts:397:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'anon:properties', 'anon:sponsors', 'authenticated:properties', 'authenticated:sponsors' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
