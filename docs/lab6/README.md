@@ -35,7 +35,7 @@ is retained. Initial type/script/lint/browser failures and fixes are documented.
 - Review the completed local implementation/evidence and retained limitations.
 - Reviewed Lab 5 fixes and Grace’s original contribution are now included from main.
 - Live anonymous Supabase and local compiled route checks are now recorded below;
-  hosted impression row-count confirmation and deployed UI smoke remain pending.
+  deployed UI smoke and authenticated hosted checks remain pending.
 - Final source/diff/credential review, authorized commit/push/PR and Canvas links.
 - Instructor clarification if solo work needs approval under the assigned pair.
   No fake teammate work or role rotation is claimed.
@@ -62,5 +62,5 @@ and local compiled routes: expected ZIP/radius/house results, private-column and
 impression-read denials, denied campaign writes, safe stored redirect and rejected
 caller destination, rejected nonwinning impression, and accepted impression/retry.
 No elevated key was used. Authenticated-user hosted checks and deployed Lab 6 UI
-are not claimed. The stored count for the repeated event still needs trusted SQL
-confirmation. [Redacted evidence](../evidence/lab6/hosted-verification-2026-12-01.json).
+are not claimed. Eric supplied the trusted SQL result showing one stored row for the repeated
+event (user-reported confirmation). [Redacted evidence](../evidence/lab6/hosted-verification-2026-12-01.json).

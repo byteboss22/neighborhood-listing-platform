@@ -61,6 +61,10 @@
     "event_id": "430ee233-49ce-451d-848a-884111fd7acf",
     "requests": 2,
     "expected_stored_rows": 1,
-    "hosted_row_count": "Pending trusted SQL verification; anonymous reads correctly denied"
+    "hosted_row_count": {
+      "observed_rows": 1,
+      "source": "Eric supplied SQL Editor result in conversation; not independently read by Codex",
+      "date": "2026-12-01"
+    }
   }
 }

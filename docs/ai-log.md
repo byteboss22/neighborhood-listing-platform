@@ -643,3 +643,7 @@ Refresh verification observed: 76 tests, 10 production-browser tests, lint, prod
 ### Lab 6 real hosted smoke — December 1, 2026
 
 After Eric applied the SQL and reported expected counts, Codex reused the existing ignored environment without copying or exposing credentials. Thirteen checks passed with the anonymous key and local compiled Lab 6 server against real Supabase: three fixture outcomes, private read denials and campaign write denial, strict safe redirect, rejected nonwinning event and accepted winning event/retry. One minimal fictional impression was submitted twice under the same event UUID; hosted storage count requires trusted SQL confirmation. No service-role key, real recipient/contact information or authenticated-user sign-in was used. Existing shared class environment was used at Eric's request, a deviation from the separate development-project instructions. No deployed Lab 6 UI result is claimed. Evidence: docs/evidence/lab6/hosted-verification-2026-12-01.json.
+
+### Repository README refresh — December 1, 2026
+
+At Eric’s request before Lab 6 merge, Codex replaced the stale Lab 2-era overview with current setup, Node requirement, features, lab/evidence links, security limits and accurate individual attribution. Lab 6 is explicitly pending merge/production UI verification. Eric supplied a SQL Editor count of one for the repeated hosted impression event; evidence records this as user-reported, not an independent privileged read. No keys or environment files were included.
