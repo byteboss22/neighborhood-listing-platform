@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-01",
+  "scope": "Real hosted Supabase anonymous role and local compiled Lab 6 routes using existing ignored environment; no elevated key used; no authenticated-owner session or hosted production Lab 6 UI audit",
+  "results": [
+    {
+      "name": "Anonymous RPC: ZIP/radius/no-match counts 1/1/0",
+      "passed": true
+    },
+    {
+      "name": "Campaign internal notes denied",
+      "passed": true
+    },
+    {
+      "name": "Impression table reads denied",
+      "passed": true
+    },
+    {
+      "name": "Property creation timestamp denied",
+      "passed": true
+    },
+    {
+      "name": "Sponsor creation timestamp denied",
+      "passed": true
+    },
+    {
+      "name": "Anonymous campaign writes denied",
+      "passed": true
+    },
+    {
+      "name": "Live route outcome: maple-court-apartment",
+      "passed": true
+    },
+    {
+      "name": "Live route outcome: cedar-window-studio",
+      "passed": true
+    },
+    {
+      "name": "Live route outcome: cedar-garden-townhouse",
+      "passed": true
+    },
+    {
+      "name": "Redirect uses approved stored destination",
+      "passed": true
+    },
+    {
+      "name": "Caller supplied redirect destination rejected",
+      "passed": true
+    },
+    {
+      "name": "Wrong sponsor impression rejected",
+      "passed": true
+    },
+    {
+      "name": "Real impression accepted and identical event retry accepted",
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "impression_check": {
+    "event_id": "430ee233-49ce-451d-848a-884111fd7acf",
+    "requests": 2,
+    "expected_stored_rows": 1,
+    "hosted_row_count": {
+      "observed_rows": 1,
+      "source": "Eric supplied SQL Editor result in conversation; not independently read by Codex",
+      "date": "2026-12-01"
+    }
+  }
+}

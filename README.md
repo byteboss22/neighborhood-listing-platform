@@ -1,107 +1,148 @@
 # Neighborhood Listing Platform
 
-The local midterm services/booking slice is documented in
-[midterm setup and handoff](docs/midterm-setup.md),
-[requirements and unresolved instructor questions](docs/requirements.md),
-[security audit](docs/security-audit.md), and
-[actual validation results](docs/testing-midterm.md).
-The Lab 1/2 history and attribution below remain preserved.
+A CIS 3610 course project for fictional property listings, local sponsors, and
+merchant services with appointment requests. Built with Next.js, TypeScript,
+Tailwind CSS, Zod, and Supabase/PostgreSQL.
 
-CIS 3610 project maintained by **Eric Juarez**, using the shared Lab 2
-implementation developed with **Vanessa Palomera**.
+**[Live site](https://neighborhood-listing-platform-puce.vercel.app)** ·
+**[Repository](https://github.com/byteboss22/neighborhood-listing-platform)** ·
+**[AI collaboration log](docs/ai-log.md)**
 
-## Current scope
+All listing addresses, businesses, offers, and illustrations are fictional classroom
+material. They do not advertise real rentals or services.
 
-The home page includes the project introduction, three fictional property
-listings, city and optional maximum-rent filters, a fictional sponsor banner,
-and expandable property details. The listing grid uses one, two or three columns
-at small, medium and large widths. No backend, authentication or working voice
-feature is implemented.
+## Features and course progress
 
-- **Eric:** shared TypeScript interfaces, fictional property data, original SVG
-  illustrations, PropertyCard, initial integration and reviewer evidence.
-- **Vanessa:** SearchFilters, SponsorBanner and final responsive integration.
+| Work | Features and evidence |
+| --- | --- |
+| Labs 1–2 | Responsive property cards, city/rent filters, expandable details, original SVG illustrations, and sponsor disclosure. [Lab 2 evidence](docs/testing-lab2.md). |
+| Lab 3 | Strict runtime data contracts, exported JSON Schema, validated AI Studio output, and invalid-fixture tests. [Contract decision](docs/adr/001-data-contract.md), [generation provenance](docs/data-generation-notes.md). |
+| Lab 4 | Simulated discovery, consent/invitation templates, personas, traceable backlog, acceptance criteria, and MVP planning. [Discovery package](docs/lab4/README.md), [project board](https://github.com/users/byteboss22/projects/2/views/1). No real outreach is claimed. |
+| Midterm | Approved local services, authenticated provider submissions, and client appointment requests with PostgreSQL RLS. [Requirements](docs/requirements.md), [setup](docs/midterm-setup.md), [security audit](docs/security-audit.md). |
+| Lab 5 | Persistent property/sponsor listings, authenticated draft creation, client inquiries, versioned migrations, and positive/negative authorization tests. [Implementation](docs/lab5/README.md), [ER diagram](docs/lab5/erd.md), [security matrix](docs/lab5/security-matrix.md). |
+| Lab 6 — this branch, PR pending merge | Deterministic contextual sponsor selection, visible disclosure, house fallback, safe click redirects, minimal impression events, and a three-property demonstration. [PR #23](https://github.com/byteboss22/neighborhood-listing-platform/pull/23), [policy](docs/lab6/policy.md), [runbook](docs/lab6/integration.md). |
 
-## Install and run
+The homepage displays approved database listings. Earlier Lab 3 examples remain
+available inside the collapsed **View sample data** section. Local services and
+appointment requests are a separate section. Voice assistance is planned; a working
+voice integration is not implemented.
 
-Use Node.js 20.9 or later with npm. From the repository directory:
+## Local setup
+
+Requires **Node.js 22.12 or later** and npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the actual local URL printed by the server. Stop it with Ctrl+C.
-The main page is `src/app/page.tsx`.
+Open the local URL printed by Next.js. The homepage is `src/app/page.tsx`.
+Validated sample data and isolated tests work without Supabase credentials;
+database-backed sections require the configuration below and report unavailable
+when the database cannot be reached.
 
-## Checks
+### Supabase configuration
 
-```bash
-npm run lint
-npm run build
-npm exec tsc -- --noEmit
+If `.env.local` does not already exist, copy `.env.example` to `.env.local`.
+Keep existing configuration when returning to an already configured checkout.
+Fill in the values locally:
+
+```dotenv
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_ANON_KEY=YOUR_PROJECT_PUBLIC_KEY
 ```
 
-The build generates Next.js route types used by TypeScript checking. Run
-`npm run build` before standalone type checking in a fresh checkout.
+These are the variable names consumed by the server client. Never commit actual
+keys. `.env.local` is ignored. An optional `SUPABASE_SERVICE_ROLE_KEY` is reserved
+for separately authorized trusted operator scripts; public, provider, owner and
+client request handlers must not use it. Never give an elevated key a
+`NEXT_PUBLIC_` prefix.
 
-## Evidence and provenance
+For a clean development database, follow the [Lab 5 setup](docs/lab5/setup.md)
+and [Lab 6 runbook](docs/lab6/integration.md). Versioned SQL lives in
+`supabase/migrations/`; fictional seed generators live in `scripts/`. The seed
+commands generate SQL only, which must be reviewed before application. Do not
+rerun migrations that create tables in an already populated database.
 
-- [Shared Lab 2 testing and reviewer evidence](docs/testing-lab2.md)
-- [Original illustration sources](docs/image-sources.md)
-- [Shared AI-use log](docs/ai-log.md)
-- [Personal-repository integration record](docs/integration-lab2.md)
-- [Eric's original Lab 1 README](docs/archive/eric-lab1/README.md)
-- [Eric's original Lab 1 AI log](docs/archive/eric-lab1/docs/ai-log.md)
+A separate development database is the documented setup. Eric applied the Lab 5/6
+migrations and fictional fixtures to the existing shared class-project Supabase
+environment; this deviation is recorded rather than presented as a clean hosted
+rebuild. No database creation, migration or seeding happens automatically on deploy.
 
-The shared implementation was imported from Vanessa's completed `main` at
-`ab694d7`. Both repositories' Git histories are preserved by the integration
-merge. Original personal Lab 1 documentation and evidence are archived unchanged
-under `docs/archive/eric-lab1/`; shared files retain their original attribution
-and dated test contexts. Historical test records are not new test results.
+## Validation
 
-Deployment URL: **Pending deployment**. No new hosted-site test or deployment
-is claimed by this repository integration.
+```bash
+npm test
+npm run lint
+npm run schema:check
+npm run validate:data
+npm run build
+npm run test:ui:production
+```
 
+The production build includes TypeScript checking and generates route types.
+Browser tests launch a local production server on port 3100 and mock external
+HTTP; they do not prove hosted Supabase authorization or submit live bookings.
 
-## Lab 3 — strict data contracts (local work in progress)
+For focused checks and the Lab 6 deterministic demonstration:
 
-See [Lab 3 checklist](docs/lab3/checklist.md), [ADR 001](docs/adr/001-data-contract.md)
-and [actual validation evidence](docs/evidence/lab3/verification.json).
-Run `npm run validate:data`, `npm test`, and `npm run schema:check`.
-Codex-authored source fixtures remain separate from the student-supplied AI Studio
-first generation now rendered through validation. See [generation notes](docs/data-generation-notes.md)
-and [16-test follow-up evidence](docs/evidence/lab3/generated-data-verification.json).
-Gemini review, the student's hardening decision and the actual Studio retrieval
-screenshot are recorded. [Draft PR #5](https://github.com/byteboss22/neighborhood-listing-platform/pull/5)
-is published and Grace's peer review is recorded. See [current peer follow-up](docs/evidence/lab3/peer-review/disposition.md)
-for validation fixes, patched Next 16.4.6 and new execution evidence. The [combined integration](docs/integration-lab3.md) reconciles the main conflicts
-on the Lab 3 branch and preserves the midterm services/booking subsystem. Final
-combined review/merge and Canvas submission remain pending.
+```bash
+npm run test:lab5
+npm run test:lab6
+npm run demo:lab6
+npm run explain:lab6
+```
 
+The EXPLAIN command uses isolated PGlite, writes a query-plan evidence file, and
+requires no hosted database credentials. Its small fictional dataset is not a
+production performance benchmark.
 
-### Combined Lab 3 + midterm checks
+### Recorded results — December 1, 2026
 
-The Lab 3 branch incorporates main's services/booking subsystem while retaining
-validated generated property data. Run `npm test` for all contract/API/RLS tests,
-or `npm run test:lab3` / `npm run test:midterm` separately. For the compiled
-combined interface, run `npm run build` then `npm run test:ui:production`.
-The latter starts an isolated local production server on port 3100; service and
-booking requests in the tests use fictional intercepted responses. It does not
-submit live bookings. See [integration evidence](docs/integration-lab3.md).
+- **76 unit/database/API tests and 10 production-browser tests passed** on the
+  refreshed Lab 6 implementation. Lint, build/TypeScript, schema consistency and
+  fictional data validation also passed. [Execution record](docs/evidence/lab6/main-sync-2026-12-01.json).
+- **13 live checks passed** using real anonymous Supabase access and local compiled
+  routes: ZIP/radius/house outcomes, private-data denials, denied campaign writes,
+  stored-destination redirects and impression handling.
+  [Hosted check record](docs/evidence/lab6/hosted-verification-2026-12-01.json).
+- Eric supplied the trusted SQL result confirming **one stored event after two
+  submissions with the same event ID**. This confirmation is user-reported;
+  anonymous users cannot read impression records.
 
+The Lab 6 production UI smoke test and real authenticated-user hosted permission
+checks remain pending. Historical evidence keeps its original date and scope.
 
-## Lab 4 — simulated discovery and requirements (team draft)
+## Sponsor-selection boundaries
 
-See the [Lab 4 package](docs/lab4/README.md), [team contribution instructions](docs/lab4/team-handoff.md)
-and [source-traced backlog](docs/lab4/backlog.md). All interviews are explicitly
-simulated; the package is an assisted starter, not real stakeholder research or
-completed teammate work. Claude/Gemini responses are preserved; the required
-Studio summary and team decisions/reviews remain pending. No outreach occurred.
+Eligibility requires approved/active records, the requested placement, an active
+campaign interval, and matching property ZIP or radius. Ties resolve by priority,
+then ZIP match, then stable sponsor ID. The selector does not use viewer identity,
+sensitive traits or individualized housing targeting. Geography in the nearby
+example uses arbitrary fictional coordinates, not real ZIP centroids.
 
+Every paid placement is disclosed. Clicks resolve a freshly validated stored
+winning destination rather than accepting a caller-supplied URL. Impression
+storage contains event ID, sponsor ID, placement, coarse page context and timestamp;
+it does not store IP addresses or viewer identity. Anonymous reports can be
+fabricated and are not billing or unique-visitor metrics. Hosting-provider logs
+and retention need separate review. See the [Lab 6 security review](docs/lab6/security-audit.md).
 
-## Lab 5 local work
+## Contributors and provenance
 
-[Lab 5 implementation and paired-review status](docs/lab5/README.md) records the
-additive persistence/API work and actual local evidence. Hosted migration and
-Grace's independent contribution remain pending.
+- **Eric Juarez (`byteboss22`):** project integration, data contracts, services/booking,
+  Lab 5 persistence/API work and verification, and solo Lab 6 implementation with
+  documented AI assistance. Solo work is not a claimed instructor-approved pairing change.
+- **Vanessa Palomera (`vp00-gtm`):** shared Lab 2 filters, sponsor banner and responsive
+  integration, plus attributable Lab 4 work.
+- **Grace Bernardo (`Gracie-B-code`):** Lab 3 peer review, Lab 4 contributions, and
+  Lab 5 security tests/review. [PR #20](https://github.com/byteboss22/neighborhood-listing-platform/pull/20)
+  preserves her original commits; [PR #21](https://github.com/byteboss22/neighborhood-listing-platform/pull/21)
+  integrates Lab 5 into main.
+
+The shared Lab 2 implementation was imported from Vanessa's main at `ab694d7`.
+Both repositories' Git histories remain preserved. Original personal Lab 1
+materials are archived under [docs/archive/eric-lab1](docs/archive/eric-lab1/README.md).
+[Illustration sources](docs/image-sources.md), the [Lab 2 integration record](docs/integration-lab2.md),
+and the [AI log](docs/ai-log.md) retain authorship and provenance. AI-assisted work
+is identified in the evidence; no teammate review, role rotation or approval is invented.

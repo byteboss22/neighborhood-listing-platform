@@ -529,6 +529,87 @@ source was changed. Grace’s independent Lab 5 review files remain for her.
 Main and preservation refs are unchanged by this synchronization.
 
 
+### Lab 6 pure selector starter — November 25, 2026
+
+Eric authorized beginning Lab 6 while Grace's Lab 5 review remains independent.
+Codex created feature/sponsor-matching from main a2af796; the planned lab6/...
+name was unavailable because the preserved lab6 branch already exists. Added
+a strict public contract, deterministic pure selector, explicitly synthetic
+three-property demo and baseline tests. No viewer/caller identity, hidden
+profiling, real geographic dataset or real merchant approval is inferred.
+Official pairs remain documented; proposed work among three active students is
+not instructor-approved reassignment or completed partner participation.
+Database query, UI disclosure, redirect, impressions, EXPLAIN, external model
+reviews and genuine teammate contributions remain pending. No live project touched.
+
+
+### Lab 6 solo ownership update — November 25, 2026
+
+Eric explicitly chose full solo Lab 6 completion because the assigned partner
+is unavailable. Codex updated the work plan, superseding proposed teammate
+scopes without attributing work to Grace/Vanessa or modifying their other labs.
+The official pair roster remains documented; instructor approval is not inferred.
+No application change, new test result, commit/push or live action in this update.
+
+
+### Lab 6 actual Gemini critique and local verification — November 25, 2026
+
+Eric supplied Gemini output and reported “gemini hydrogen.” Codex retained raw
+response/hash, adapted four proposed tests and added three focused checks.
+Calendar/NaN claim did not reproduce against installed Zod; redundant list and
+negative-zero behavior were not demonstrated defects. A mathematically exact
+five-mile point was incorrectly excluded: a new regression failed first, then
+a tightly bounded numerical allowance corrected it. Full suite now 55 pass,
+lint/typecheck pass; original failing result remains evidence. No model test
+execution, student disposition, ChatGPT review, live integration or commit/push
+is claimed. Original source packet remains a pre-fix snapshot for review traceability.
+
+
+### Lab 6 actual ChatGPT critique and student decisions — November 25, 2026
+
+Eric supplied ChatGPT output and model label sol 6.2. Codex retained it unchanged
+and reproduced sub-millisecond time-window and equivalent-coordinate defects.
+Nineteen targeted tests initially had two failures; strict millisecond precision
+and zero-distance equivalence corrected them. Added six focused tests; full
+suite now 61 pass, lint/typecheck pass. External model ran no tests.
+Eric confirmed both review prompts unchanged and accepted timestamp/geometry/
+radius corrections, with duplicate-list hardening deferred and policy retained.
+Prompt copies, raw hashes and red/green results are retained. These reviews apply
+to the original packet, not retroactively to fixed code. Query/UI/telemetry/
+redirect/EXPLAIN integration remains pending; no commit/push/live action performed.
+
+
+### Lab 6 checkpoint and prerequisite integration — November 25, 2026
+
+Eric authorized a checkpoint commit and remaining integration. Selector and actual
+model-review evidence checkpoint is 4e4bc1d. The staged whitespace check flagged
+blank-space lines in verbatim node:test failure transcripts; raw output remains
+unchanged and a scoped .gitattributes rule documents the preservation exception.
+Lab 5 b07575c is merged only into the feature branch as an unreviewed prerequisite;
+Grace's separate branch/review is untouched and main is not changed. Both AI log
+append sections and package scripts were preserved when resolving conflicts.
+This merge does not claim Lab 5 approval or instructor acceptance.
+
+
+### Lab 6 remaining local integration — November 25, 2026
+
+After authorized checkpoint, Codex implemented an additive campaign/impression
+migration and eligible SQL query, explicit anonymous server repository, safe
+placement/click/event routes, visible Sponsored/fallback card/detail UI and
+three-property demo. Credentials and caller identity are not accepted or stored.
+The narrowly authorized event capability is public anonymous telemetry, not
+trusted billing data. SQL and pure selection share geography/time policy.
+Actual local checks: 71 unit/database/API tests, 10 production-browser tests,
+lint/build pass; actual PGlite EXPLAIN retained. Initial typing/top-level-await/
+internal-Link/heading-order failures were corrected; browser failure log retained.
+No live migration, production verification or external sponsor navigation occurred.
+Lab 5 remains an unreviewed prerequisite pending Grace feedback. Credential-pattern
+scans and original raw review hashes checked; no push/main merge/deploy performed.
+
+Final standalone TypeScript check passed. Production dependency audit reported
+zero vulnerabilities; full audit retains seven moderate development-tool findings.
+No forced dependency update performed. Verified integration is saved as a local
+feature-branch commit; publishing and main integration remain separate steps.
 ### Grace Lab 5 contribution integration — December 1, 2026
 
 Eric authorized integrating Grace's work with preserved attribution and technical
@@ -551,3 +632,18 @@ migration, credential disclosure, deployment or external email is performed.
 Eric reported repeated properties after Lab 5 seeding. Codex traced this to the retained Lab 3 fixture display and the new Supabase display rendering the same fictional dataset. The homepage now shows database listings first and keeps the Lab 3 examples in a native, initially collapsed details/summary control with visible keyboard focus. No database records or service/booking behavior changed. Browser coverage checks the initial collapsed state and keyboard access to the preserved examples.
 
 Verification: lint passed; production build including TypeScript passed; all 8 compiled browser tests passed. The first build attempt could not resolve Next through a dependency symlink; installing the worktree dependencies with npm ci resolved that environment issue. No live database changes were made.
+
+
+### Lab 6 main synchronization — December 1, 2026
+
+Eric requested updating the Lab 6 base to current main and reconfirmed solo work due to his assigned partner’s unavailability. Codex merged main 601fbc3 into feature/sponsor-matching, preserving both sides of the documentation conflicts, Grace’s original Lab 5 commits and the collapsed sample homepage. Lab 6’s isolated database bootstrap now also applies the forward Lab 5 privacy migration. No existing review output, pair participation or instructor approval is fabricated. Hosted Lab 6 migration/seed and final deployment remain pending.
+
+Refresh verification observed: 76 tests, 10 production-browser tests, lint, production build/TypeScript, schema consistency and data validation passed. Demo ZIP/radius/house decisions and isolated EXPLAIN reran successfully. See docs/evidence/lab6/main-sync-2026-12-01.json. Hosted Lab 6 remains pending.
+
+### Lab 6 real hosted smoke — December 1, 2026
+
+After Eric applied the SQL and reported expected counts, Codex reused the existing ignored environment without copying or exposing credentials. Thirteen checks passed with the anonymous key and local compiled Lab 6 server against real Supabase: three fixture outcomes, private read denials and campaign write denial, strict safe redirect, rejected nonwinning event and accepted winning event/retry. One minimal fictional impression was submitted twice under the same event UUID; hosted storage count requires trusted SQL confirmation. No service-role key, real recipient/contact information or authenticated-user sign-in was used. Existing shared class environment was used at Eric's request, a deviation from the separate development-project instructions. No deployed Lab 6 UI result is claimed. Evidence: docs/evidence/lab6/hosted-verification-2026-12-01.json.
+
+### Repository README refresh — December 1, 2026
+
+At Eric’s request before Lab 6 merge, Codex replaced the stale Lab 2-era overview with current setup, Node requirement, features, lab/evidence links, security limits and accurate individual attribution. Lab 6 is explicitly pending merge/production UI verification. Eric supplied a SQL Editor count of one for the repeated hosted impression event; evidence records this as user-reported, not an independent privileged read. No keys or environment files were included.
