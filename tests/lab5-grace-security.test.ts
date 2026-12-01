@@ -1,3 +1,4 @@
+import { applyLab5Migrations } from "./helpers/lab5Migrations";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -135,7 +136,7 @@ test("Lab 5 leaves every original midterm table catalog contract unchanged", asy
     assert.equal(before.policies.length, 10);
     assert.ok(before.rowSecurity.every((row) => row.relrowsecurity));
 
-    await db.exec(await readFile("supabase/migrations/20261123000000_lab5_listing_persistence.sql", "utf8"));
+    await applyLab5Migrations(db);
     assert.deepEqual(await midtermCatalog(db), before);
   } finally {
     await db.close();
@@ -145,7 +146,7 @@ test("Lab 5 leaves every original midterm table catalog contract unchanged", asy
 test("owners, clients, and operators stay within Lab 5 ownership and lifecycle boundaries", async () => {
   const db = await createDatabase();
   try {
-    await db.exec(await readFile("supabase/migrations/20261123000000_lab5_listing_persistence.sql", "utf8"));
+    await applyLab5Migrations(db);
     await provisionProfiles(db);
 
     await assume(db, "authenticated", ownerA);
@@ -339,7 +340,7 @@ test("owners, clients, and operators stay within Lab 5 ownership and lifecycle b
 test("public and authenticated readers cannot select owner or moderation metadata", async () => {
   const db = await createDatabase();
   try {
-    await db.exec(await readFile("supabase/migrations/20261123000000_lab5_listing_persistence.sql", "utf8"));
+    await applyLab5Migrations(db);
     await provisionProfiles(db);
     await assume(db, "authenticated", ownerA);
     await insertProperty(db, "metadata-fixture", ownerA);
@@ -368,7 +369,7 @@ test("public and authenticated readers cannot select owner or moderation metadat
 test("public listing grants do not expose creation timestamps directly", async () => {
   const db = await createDatabase();
   try {
-    await db.exec(await readFile("supabase/migrations/20261123000000_lab5_listing_persistence.sql", "utf8"));
+    await applyLab5Migrations(db);
     await provisionProfiles(db);
     await assume(db, "authenticated", ownerA);
     await insertProperty(db, "timestamp-fixture", ownerA);

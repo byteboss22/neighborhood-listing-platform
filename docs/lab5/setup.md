@@ -9,7 +9,8 @@ project. Actual hosted verification remains pending owner access and review.
    optional elevated key is for independently authorized operator scripts, never
    owner/client API actions. No local credentials have been copied by this work.
 2. Apply migrations in order to the clean development database: the unchanged
-   midterm migration first, then 20261123000000_lab5_listing_persistence.sql.
+   midterm migration first, then 20261123000000_lab5_listing_persistence.sql, followed by
+   20261201000000_lab5_private_creation_times.sql. Do not skip the forward grant correction.
    Supabase supplies auth.users/auth.uid()/API roles; test bootstrap stubs are
    for PGlite ONLY and must not be deployed.
 3. Provision fictional Auth accounts and protected profiles through trusted admin
