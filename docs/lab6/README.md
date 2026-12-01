@@ -1,13 +1,14 @@
 # Lab 6 — contextual sponsor matching, local integration
 
-Status November 25, 2026: local implementation and verification complete;
-no new push, deployment or live database application. Eric chose solo completion;
-original pair requirements remain disclosed in [his work plan](team-handoff.md).
+Status December 1, 2026: existing Lab 6 implementation is being refreshed against
+reviewed main 601fbc3, including Grace's Lab 5 tests, the privacy correction,
+dependency fix and collapsed sample listing display. Current validation is recorded
+separately below; the older evidence remains a historical snapshot.
 
-Branch feature/sponsor-matching, originally from main a2af796. Preserved old lab6
-and baseline branches unchanged. Checkpoint 4e4bc1d retains selector/AI review
-work; ac17c67 merges Lab 5 b07575c as an unreviewed feature-branch prerequisite.
-Lab 5's separate review/branch is untouched; this does not approve it for main.
+Eric reconfirmed solo completion because his assigned partner is unavailable.
+Original pair requirements remain disclosed in [his work plan](team-handoff.md).
+Branch feature/sponsor-matching retains its existing commits and review provenance;
+main and preservation branches are not changed by this synchronization.
 
 ## Implemented files
 
@@ -32,7 +33,7 @@ is retained. Initial type/script/lint/browser failures and fixes are documented.
 ## Still required for final submission
 
 - Review the completed local implementation/evidence and retained limitations.
-- Integrate reviewed Lab 5 fixes before final main promotion; do not bypass Grace.
+- Reviewed Lab 5 fixes and Grace’s original contribution are now included from main.
 - Dedicated development Supabase migration/seed/session and live smoke evidence
   require owner access; local/mocked checks are not a hosted deployment audit.
 - Final source/diff/credential review, authorized commit/push/PR and Canvas links.

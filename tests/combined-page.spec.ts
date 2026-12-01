@@ -10,6 +10,7 @@ test("validated Lab 3 listings and filters coexist with midterm appointment cont
     coverage_radius_miles: 15,
   }] }));
   await page.goto("/");
+  await page.getByText("View sample data (Lab 3 demonstration)", { exact: true }).click();
   const listings = page.getByRole("region", { name: "Sample property listings" });
   const services = page.getByRole("region", { name: "Local services & appointments" });
   await expect(listings.getByRole("article")).toHaveCount(5);

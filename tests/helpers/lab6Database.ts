@@ -12,7 +12,7 @@ export async function lab6Database() {
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
     GRANT USAGE ON SCHEMA auth TO anon,authenticated,service_role;
     GRANT EXECUTE ON FUNCTION auth.uid() TO anon,authenticated,service_role;`);
-  for (const migration of ["20261029140000_exam_services_persistence.sql", "20261123000000_lab5_listing_persistence.sql", "20261125000000_lab6_sponsor_matching.sql"]) {
+  for (const migration of ["20261029140000_exam_services_persistence.sql", "20261123000000_lab5_listing_persistence.sql", "20261125000000_lab6_sponsor_matching.sql", "20261201000000_lab5_private_creation_times.sql"]) {
     await db.exec(await readFile(`supabase/migrations/${migration}`, "utf8"));
   }
   await db.exec(`INSERT INTO auth.users VALUES ('${owner}'),('${client}'),('${admin}');

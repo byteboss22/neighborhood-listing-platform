@@ -2,3 +2,5 @@
 docs/evidence/lab6/*/regression-*.txt -whitespace
 # Next build progress output includes verbatim carriage returns/trailing spaces.
 docs/evidence/lab6/integration/build-results.txt -whitespace
+# Preserve redacted execution transcripts, including node:test spacing.
+docs/evidence/lab5/integration/*.txt -whitespace

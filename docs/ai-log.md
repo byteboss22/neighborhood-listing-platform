@@ -610,3 +610,30 @@ Final standalone TypeScript check passed. Production dependency audit reported
 zero vulnerabilities; full audit retains seven moderate development-tool findings.
 No forced dependency update performed. Verified integration is saved as a local
 feature-branch commit; publishing and main integration remain separate steps.
+### Grace Lab 5 contribution integration — December 1, 2026
+
+Eric authorized integrating Grace's work with preserved attribution and technical
+verification on her contribution. The correct branch in this repository contains
+commits ac115e3/5b8bdc4 by Gracie-B-code with Copilot coauthor credit. Eric/Codex
+reproduced the failing created_at public-read case, added a forward least-privilege
+revoke migration and made test fixtures apply the complete Lab 5 sequence without
+weakening assertions. Grace's original review/raw evidence is unchanged; no personal
+inspection/approval/signature is invented for her.
+A newly reported critical cross-spawn development advisory was addressed with
+a compatible 7.1.2 lock update, not a forced/broad dependency change. Actual
+independent verification and unresolved hosted steps are recorded separately.
+The original lab5-named worktree is on old lab6 with untracked test-results and
+was left untouched; integration uses a separate worktree. No main merge, live
+migration, credential disclosure, deployment or external email is performed.
+
+
+## 2026-12-01 — Homepage duplicate listing display
+
+Eric reported repeated properties after Lab 5 seeding. Codex traced this to the retained Lab 3 fixture display and the new Supabase display rendering the same fictional dataset. The homepage now shows database listings first and keeps the Lab 3 examples in a native, initially collapsed details/summary control with visible keyboard focus. No database records or service/booking behavior changed. Browser coverage checks the initial collapsed state and keyboard access to the preserved examples.
+
+Verification: lint passed; production build including TypeScript passed; all 8 compiled browser tests passed. The first build attempt could not resolve Next through a dependency symlink; installing the worktree dependencies with npm ci resolved that environment issue. No live database changes were made.
+
+
+### Lab 6 main synchronization — December 1, 2026
+
+Eric requested updating the Lab 6 base to current main and reconfirmed solo work due to his assigned partner’s unavailability. Codex merged main 601fbc3 into feature/sponsor-matching, preserving both sides of the documentation conflicts, Grace’s original Lab 5 commits and the collapsed sample homepage. Lab 6’s isolated database bootstrap now also applies the forward Lab 5 privacy migration. No existing review output, pair participation or instructor approval is fabricated. Hosted Lab 6 migration/seed and final deployment remain pending.

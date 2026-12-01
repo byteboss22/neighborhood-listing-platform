@@ -32,3 +32,12 @@ integrity, all exposed tables have RLS, existing midterm tests remain passing,
 and fixture teardown affects only dedicated test records. Check tracked files,
 reachable Git history and production browser bundles for secret exposure with
 bounded output; never print credential values to logs.
+
+## December 1 integration verification
+
+Grace's five new cases and the existing regressions were independently rerun by
+Eric/Codex. The created_at denial expectation is retained and fixed using a forward
+column-grant migration; the regression assertions were not relaxed. See
+[the technical record](team/integration-verification.md) for attribution and
+[actual results](../evidence/lab5/integration/validation.json) for scope/limitations.
+Original Grace failure outputs are historical evidence, not current failures.
