@@ -527,3 +527,20 @@ a2af796 into lab5/database, preserving both complete appended README and AI-log
 sections during conflict resolution. No application, migration, fixture or test
 source was changed. Grace’s independent Lab 5 review files remain for her.
 Main and preservation refs are unchanged by this synchronization.
+
+
+### Grace Lab 5 contribution integration — December 1, 2026
+
+Eric authorized integrating Grace's work with preserved attribution and technical
+verification on her contribution. The correct branch in this repository contains
+commits ac115e3/5b8bdc4 by Gracie-B-code with Copilot coauthor credit. Eric/Codex
+reproduced the failing created_at public-read case, added a forward least-privilege
+revoke migration and made test fixtures apply the complete Lab 5 sequence without
+weakening assertions. Grace's original review/raw evidence is unchanged; no personal
+inspection/approval/signature is invented for her.
+A newly reported critical cross-spawn development advisory was addressed with
+a compatible 7.1.2 lock update, not a forced/broad dependency change. Actual
+independent verification and unresolved hosted steps are recorded separately.
+The original lab5-named worktree is on old lab6 with untracked test-results and
+was left untouched; integration uses a separate worktree. No main merge, live
+migration, credential disclosure, deployment or external email is performed.

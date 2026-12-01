@@ -1,0 +1,2 @@
+# Preserve redacted execution transcripts, including node:test spacing.
+docs/evidence/lab5/integration/*.txt -whitespace

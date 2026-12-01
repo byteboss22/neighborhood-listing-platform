@@ -1,0 +1,2 @@
+npm notice run neighborhood-listing-platform-lab@0.1.0 lin
+npm notice run eslin

@@ -1,3 +1,4 @@
+import { applyLab5Migrations } from "./helpers/lab5Migrations";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -23,7 +24,7 @@ test("Lab 5 clean rebuild, fictional seed and baseline PostgreSQL access boundar
       FROM pg_policy p JOIN pg_class c ON c.oid=p.polrelid
       WHERE c.relname IN ('profiles','services','bookings','service_categories','service_category_mappings') ORDER BY c.relname,p.polname`;
     const before = await db.query(catalogSQL);
-    await db.exec(await readFile("supabase/migrations/20261123000000_lab5_listing_persistence.sql", "utf8"));
+    await applyLab5Migrations(db);
     assert.deepEqual((await db.query(catalogSQL)).rows, before.rows);
     assert.equal((await db.query(`SELECT relname FROM pg_class WHERE relname IN ('properties','sponsors','property_sponsors','inquiries') AND relrowsecurity`)).rows.length, 4);
     await db.exec(`INSERT INTO auth.users VALUES ('${owner}'),('${other}'),('${client}'),('${admin}');
