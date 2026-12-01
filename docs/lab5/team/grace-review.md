@@ -107,9 +107,12 @@ production database or credential was used.
    branch intentionally does not modify the migration.
 3. If hosted evidence is required, use an isolated development Supabase project
    and real test Auth sessions; retain only redacted outputs.
-4. Confirm Git identity before any commit. Proposed commit:
-   `test: expand Lab 5 security coverage and record review`
-5. Proposed PR: compare `lab5/grace-security-review` into **`lab5/database`**.
+4. Commit `ac115e3` was created with the configured Git identity (author name
+   matches Grace) and pushed to `lab5/grace-security-review`. The compare page
+   has the correct base (`lab5/database`) and compare branch, but no PR was
+   created because the browser is signed out and no authenticated GitHub CLI is
+   installed. Once signed in, create the PR from
+   <https://github.com/byteboss22/neighborhood-listing-platform/compare/lab5/database...lab5/grace-security-review>.
    Include the failing timestamp test and proposed grant decision; do not merge
    to `main` or apply changes to production.
 
