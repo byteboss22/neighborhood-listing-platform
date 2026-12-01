@@ -36,7 +36,7 @@ Running 2 tests using 1 worker
   1 failed
     scripts/release/negative-fixtures/blocked.spec.ts:11:1 › intentional failed booking blocks the core-flow gate 
   1 skipped
-[WebServer] (node:33980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:41035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-(node:33982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:41036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)

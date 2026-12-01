@@ -135,7 +135,7 @@ and commit identity; unhealthy configuration/schema returns safe 503.
 ## Failure evidence without a production outage
 
 After build, run `npm run release:rehearse`. Each negative child command MUST fail
-with a nonzero status; an unexpected success fails the rehearsal itself. Logs go
+with its expected nonzero status AND its gate-specific diagnostic; an unexpected success fails the rehearsal itself. Logs go
 into ignored `release-evidence/` and CI artifacts. The probes use temporary files,
 PGlite, intercepted browser requests and a mocked hosting adapter:
 
@@ -185,3 +185,9 @@ the class database. Its Node-20 action-runtime deprecation notice prompted updat
 the action pins to verified official v7 releases that use Node 24; latest-head CI
 must be checked again after that workflow update. Application checks still use
 Node 22, matching the documented supported version.
+
+The complete supported-action CI run [46721601979](https://github.com/byteboss22/neighborhood-listing-platform/actions/runs/46721601979)
+passed both jobs at head 0f9c182. [Receipt](../evidence/release/ci-verified-2026-12-01.json).
+Subsequent rehearsal hardening requires the expected diagnostic as well as the
+expected nonzero exit, so unrelated tool/startup failures cannot count as verified
+gate denials. Latest-head status remains visible in the PR.

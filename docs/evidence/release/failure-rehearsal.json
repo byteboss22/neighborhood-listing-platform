@@ -1,34 +1,40 @@
 {
-  "recorded_at": "2026-12-01T18:57:26.455Z",
+  "recorded_at": "2026-12-01T19:06:24.458Z",
   "probes": [
     {
       "gate": "build-types",
       "exit": 2,
+      "expected_diagnostic_verified": true,
       "scope": "intentional isolated negative fixture, not a production incident"
     },
     {
       "gate": "unit",
       "exit": 1,
+      "expected_diagnostic_verified": true,
       "scope": "intentional isolated negative fixture, not a production incident"
     },
     {
       "gate": "migration",
       "exit": 1,
+      "expected_diagnostic_verified": true,
       "scope": "intentional isolated negative fixture, not a production incident"
     },
     {
       "gate": "rls",
       "exit": 1,
+      "expected_diagnostic_verified": true,
       "scope": "intentional isolated negative fixture, not a production incident"
     },
     {
       "gate": "a11y",
       "exit": 1,
+      "expected_diagnostic_verified": true,
       "scope": "intentional isolated negative fixture, not a production incident"
     },
     {
       "gate": "flow",
       "exit": 1,
+      "expected_diagnostic_verified": true,
       "scope": "intentional isolated negative fixture, not a production incident"
     },
     {

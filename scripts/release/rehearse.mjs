@@ -1,18 +1,27 @@
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync,mkdirSync,writeFileSync,rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { stripVTControlCharacters } from 'node:util';
 import { join } from 'node:path';
 import { smoke } from './smoke.mjs';
 import { rollout } from './rollout.mjs';
 const dir=mkdtempSync(join(tmpdir(),'release-failure-'));
 mkdirSync('release-evidence',{recursive:true});
 const report=[];
+const expected={
+  'build-types':{exit:2,diagnostic:/error TS2322:/},
+  unit:{exit:1,diagnostic:/AssertionError \[ERR_ASSERTION\]/},
+  migration:{exit:1,diagnostic:/MIGRATION_BLOCKED SQLSTATE=42P07/},
+  rls:{exit:1,diagnostic:/Missing expected rejection/},
+  a11y:{exit:1,diagnostic:/"id": "button-name"/},
+  flow:{exit:1,diagnostic:/expect\(locator\).toContainText\(expected\) failed/},
+};
 function fail(name,program,args,options={}) {
   const r=spawnSync(program,args,{encoding:'utf8',timeout:60000,...options});
-  const log=((r.stdout??'')+(r.stderr??'')).replaceAll(process.cwd(),'<checkout>').replaceAll(dir,'<temporary-fixture>');
+  const log=stripVTControlCharacters((r.stdout??'')+(r.stderr??'')).replaceAll(process.cwd(),'<checkout>').replaceAll(dir,'<temporary-fixture>');
   writeFileSync(`release-evidence/blocked-${name}.txt`,log);
-  if(r.error || r.status===0 || r.status===null)throw new Error(`Failure probe did not produce a controlled rejection: ${name}`);
-  report.push({gate:name,exit:r.status,scope:'intentional isolated negative fixture, not a production incident'});
+  if(r.error || r.status!==expected[name].exit || !expected[name].diagnostic.test(log))throw new Error(`Failure probe did not produce a controlled rejection: ${name}`);
+  report.push({gate:name,exit:r.status,expected_diagnostic_verified:true,scope:'intentional isolated negative fixture, not a production incident'});
   console.log(`EXPECTED_BLOCK ${name} exit=${r.status}`);
 }
 try {

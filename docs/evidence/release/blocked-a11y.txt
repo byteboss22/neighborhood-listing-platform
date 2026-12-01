@@ -1,7 +1,7 @@
 
 Running 2 tests using 1 worker
 
-  ✘  1 scripts/release/negative-fixtures/blocked.spec.ts:4:1 › intentional a11y violation blocks the axe gate (358ms)
+  ✘  1 scripts/release/negative-fixtures/blocked.spec.ts:4:1 › intentional a11y violation blocks the axe gate (355ms)
   -  2 scripts/release/negative-fixtures/blocked.spec.ts:11:1 › intentional failed booking blocks the core-flow gate
 
 
@@ -156,9 +156,9 @@ Running 2 tests using 1 worker
   1 failed
     scripts/release/negative-fixtures/blocked.spec.ts:4:1 › intentional a11y violation blocks the axe gate 
   1 skipped
-[WebServer] (node:33925) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:40961) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-(node:33927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:40998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:33954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:41008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
