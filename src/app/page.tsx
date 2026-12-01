@@ -58,6 +58,16 @@ export default function Home() {
           ))}
         </section>
 
+        <section aria-labelledby="approved-listings-heading" className="mt-16">
+          <h2 id="approved-listings-heading" className="text-3xl font-semibold tracking-tight">Approved property listings</h2>
+          <p className="mt-3 text-zinc-600 dark:text-zinc-300">Fictional demonstration data loaded from Supabase; these listings do not advertise real rentals.</p>
+          <LiveListings />
+        </section>
+        <details className="mt-10 rounded-xl border border-zinc-300 p-5 dark:border-zinc-700">
+          <summary className="cursor-pointer font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600">
+            View sample data (Lab 3 demonstration)
+          </summary>
+          <p className="mt-3">These saved examples are separate from the database listings above and may contain the same fictional properties.</p>
         <div className="mt-12 max-w-2xl">
           {listings.success && listings.sponsors[0] ? <SponsorBanner sponsor={listings.sponsors[0]} /> : null}
         </div>
@@ -76,11 +86,7 @@ export default function Home() {
             <p role="status" className="mt-6 rounded-xl border p-5">{listings.error}</p>
           )}
         </section>
-        <section aria-labelledby="approved-listings-heading" className="mt-16">
-          <h2 id="approved-listings-heading" className="text-3xl font-semibold tracking-tight">Approved property listings</h2>
-          <p className="mt-3 text-zinc-600 dark:text-zinc-300">Approved fictional listings and local sponsors. The sample listings above are a separate demonstration.</p>
-          <LiveListings />
-        </section>
+        </details>
         <section aria-labelledby="services-heading" className="mt-16">
           <h2 id="services-heading" className="text-3xl font-semibold tracking-tight">Local services &amp; appointments</h2>
           <p className="mt-3 text-zinc-600 dark:text-zinc-300">Browse approved services and request an appointment with a local provider.</p>
