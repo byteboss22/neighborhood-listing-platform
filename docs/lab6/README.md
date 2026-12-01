@@ -34,8 +34,8 @@ is retained. Initial type/script/lint/browser failures and fixes are documented.
 
 - Review the completed local implementation/evidence and retained limitations.
 - Reviewed Lab 5 fixes and Grace’s original contribution are now included from main.
-- Dedicated development Supabase migration/seed/session and live smoke evidence
-  require owner access; local/mocked checks are not a hosted deployment audit.
+- Live anonymous Supabase and local compiled route checks are now recorded below;
+  hosted impression row-count confirmation and deployed UI smoke remain pending.
 - Final source/diff/credential review, authorized commit/push/PR and Canvas links.
 - Instructor clarification if solo work needs approval under the assigned pair.
   No fake teammate work or role rotation is claimed.
@@ -52,3 +52,15 @@ not owner-submitted paid claims. No real geographic dataset is represented.
 build with TypeScript, schema consistency and fixture validation passed. The
 selector demo again produced ZIP/radius/house outcomes and actual isolated SQL
 EXPLAIN was refreshed with all four migrations. No hosted Lab 6 result is claimed.
+
+## Hosted checks — December 1
+
+Eric reported applying the Lab 6 migration and fictional campaign seed to the
+existing shared class-project Supabase environment (rather than a separate dev
+project). Codex observed 13 passing checks against real anonymous Supabase access
+and local compiled routes: expected ZIP/radius/house results, private-column and
+impression-read denials, denied campaign writes, safe stored redirect and rejected
+caller destination, rejected nonwinning impression, and accepted impression/retry.
+No elevated key was used. Authenticated-user hosted checks and deployed Lab 6 UI
+are not claimed. The stored count for the repeated event still needs trusted SQL
+confirmation. [Redacted evidence](../evidence/lab6/hosted-verification-2026-12-01.json).
