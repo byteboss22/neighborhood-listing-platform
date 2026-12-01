@@ -34,5 +34,11 @@ test("live listings show loading, empty, unavailable/retry and validated success
   await page.keyboard.press("Enter");
   await expect(region.getByRole("article")).toHaveCount(1);
   await expect(region.getByRole("heading", { name: property.title, exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Sample property listings" }).getByRole("article")).toHaveCount(5);
+  const samples = page.getByRole("region", { name: "Sample property listings" });
+  await expect(samples).not.toBeVisible();
+  const disclosure = page.getByText("View sample data (Lab 3 demonstration)", { exact: true });
+  await disclosure.focus();
+  await page.keyboard.press("Enter");
+  await expect(samples).toBeVisible();
+  await expect(samples.getByRole("article")).toHaveCount(5);
 });

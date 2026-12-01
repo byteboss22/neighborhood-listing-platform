@@ -544,3 +544,10 @@ independent verification and unresolved hosted steps are recorded separately.
 The original lab5-named worktree is on old lab6 with untracked test-results and
 was left untouched; integration uses a separate worktree. No main merge, live
 migration, credential disclosure, deployment or external email is performed.
+
+
+## 2026-12-01 — Homepage duplicate listing display
+
+Eric reported repeated properties after Lab 5 seeding. Codex traced this to the retained Lab 3 fixture display and the new Supabase display rendering the same fictional dataset. The homepage now shows database listings first and keeps the Lab 3 examples in a native, initially collapsed details/summary control with visible keyboard focus. No database records or service/booking behavior changed. Browser coverage checks the initial collapsed state and keyboard access to the preserved examples.
+
+Verification: lint passed; production build including TypeScript passed; all 8 compiled browser tests passed. The first build attempt could not resolve Next through a dependency symlink; installing the worktree dependencies with npm ci resolved that environment issue. No live database changes were made.
