@@ -1,0 +1,17 @@
+{
+  "url": "https://github.com/byteboss22/neighborhood-listing-platform/actions/runs/46721601979",
+  "headSha": "0f9c1822c7a56b257e8a7dc8c08d7e7c457f4fa9",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "Build tests RLS accessibility flows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Fresh Supabase migrations",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Actual GitHub PR merge-ref checks at this head; deployment workflow not enabled or run."
+}

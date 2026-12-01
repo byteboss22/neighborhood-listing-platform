@@ -1,0 +1,100 @@
+name: Release gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Build tests RLS accessibility flows
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: mkdir -p release-evidence
+      - run: npm ci
+      - name: Lint and contracts
+        run: |
+          set -o pipefail
+          npm run lint 2>&1 | tee release-evidence/lint.txt
+          npm run schema:check 2>&1 | tee release-evidence/schema.txt
+          npm run validate:data 2>&1 | tee release-evidence/data.txt
+      - name: Gate 1 production build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee release-evidence/build.txt
+      - name: Credential pattern and history scan
+        run: python3 scripts/scan-secrets.py
+      - name: Gate 2 automated suite
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee release-evidence/tests.txt
+      - name: Gate 3 isolated rebuild
+        run: |
+          set -o pipefail
+          npm run check:migrations 2>&1 | tee release-evidence/migrations.txt
+      - name: Gate 4 RLS matrix
+        run: |
+          set -o pipefail
+          npm run check:rls 2>&1 | tee release-evidence/rls.txt
+      - run: npx playwright install --with-deps chromium
+      - name: Gate 5 axe and keyboard
+        run: |
+          set -o pipefail
+          npm run check:a11y 2>&1 | tee release-evidence/a11y.txt
+      - name: Gate 6 core flows
+        run: |
+          set -o pipefail
+          npm run check:flows 2>&1 | tee release-evidence/flows.txt
+      - name: All compiled browser coverage
+        run: |
+          set -o pipefail
+          npm run test:ui:production 2>&1 | tee release-evidence/browser.txt
+      - name: Failure denial rehearsal
+        run: npm run release:rehearse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: release-gates-${{ github.sha }}
+          path: |
+            release-evidence/
+            test-results/
+          retention-days: 14
+  supabase:
+    name: Fresh Supabase migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+      - name: Clean disposable local Supabase stack
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release-db" release-evidence
+          npx --yes supabase@3.5.0 init --workdir "$RUNNER_TEMP/release-db"
+          cp -R supabase/migrations "$RUNNER_TEMP/release-db/supabase/migrations"
+          npx --yes supabase@3.5.0 start --exclude studio,imgproxy,mailpit,logflare,vector,supavisor,edge-runtime --workdir "$RUNNER_TEMP/release-db" > "$RUNNER_TEMP/release-db-start.log" 2>&1
+          npx --yes supabase@3.5.0 db reset --no-seed --workdir "$RUNNER_TEMP/release-db" 2>&1 | tee release-evidence/fresh-supabase.txt
+      - name: Stop this workflow's disposable stack
+        if: always()
+        run: npx --yes supabase@3.5.0 stop --no-backup --workdir "$RUNNER_TEMP/release-db"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: fresh-supabase-${{ github.sha }}
+          path: release-evidence/
+          retention-days: 14

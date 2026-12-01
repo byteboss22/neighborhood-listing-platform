@@ -23,7 +23,14 @@
     "test:lab5": "node --conditions=react-server --import tsx --test tests/lab5-*.test.ts",
     "seed:lab5:sql": "node scripts/seed-lab5.mjs",
     "seed:lab6:sql": "node scripts/seed-lab6.mjs",
-    "explain:lab6": "tsx scripts/explain-lab6.ts"
+    "explain:lab6": "tsx scripts/explain-lab6.ts",
+    "check:migrations": "node --conditions=react-server --import tsx --test tests/lab5-baseline.test.ts tests/lab6-database.test.ts",
+    "check:rls": "node --conditions=react-server --import tsx --test tests/security.test.ts tests/lab5-grace-security.test.ts tests/lab6-database.test.ts",
+    "check:a11y": "playwright test --config=playwright.production.config.ts --grep \"no automated accessibility violations|three fictional properties\"",
+    "check:flows": "playwright test --config=playwright.production.config.ts --grep \"validated Lab 3 listings|booking form posts|live listings show\"",
+    "release:smoke": "node --import tsx scripts/release/smoke.mjs",
+    "release:rollout": "node --import tsx scripts/release/rollout.mjs",
+    "release:rehearse": "node --import tsx scripts/release/rehearse.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

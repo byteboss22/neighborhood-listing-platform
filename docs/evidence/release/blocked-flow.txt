@@ -1,0 +1,42 @@
+
+Running 2 tests using 1 worker
+
+  -  1 scripts/release/negative-fixtures/blocked.spec.ts:4:1 › intentional a11y violation blocks the axe gate
+  ✘  2 scripts/release/negative-fixtures/blocked.spec.ts:11:1 › intentional failed booking blocks the core-flow gate (1.2s)
+
+
+  1) scripts/release/negative-fixtures/blocked.spec.ts:11:1 › intentional failed booking blocks the core-flow gate 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('form', { name: 'Request appointment for Fictional failure probe' }).getByRole('status')
+    Expected substring: "Your request was received"
+    Received string:    ""
+    Timeout: 1000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('form', { name: 'Request appointment for Fictional failure probe' }).getByRole('status') with timeout 1000ms
+      - waiting for getByRole('form', { name: 'Request appointment for Fictional failure probe' }).getByRole('status')
+        - locator resolved to <p role="status">Sending your request…</p>
+        - unexpected value "Sending your request…"
+        10 × locator resolved to <p role="status"></p>
+           - unexpected value ""
+
+
+      20 |   await form.getByLabel(/Appointment notes/).fill("Fictional controlled failure fixture");
+      21 |   await form.getByRole("button",{name:"Request appointment",exact:true}).click();
+    > 22 |   await expect(form.getByRole("status")).toContainText("Your request was received",{timeout:1000});
+         |                                          ^
+      23 | });
+      24 |
+        at <checkout>/scripts/release/negative-fixtures/blocked.spec.ts:22:42
+
+    Error Context: test-results/blocked-intentional-failed-booking-blocks-the-core-flow-gate/error-context.md
+
+  1 failed
+    scripts/release/negative-fixtures/blocked.spec.ts:11:1 › intentional failed booking blocks the core-flow gate 
+  1 skipped
+[WebServer] (node:41035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:41036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

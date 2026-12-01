@@ -20,7 +20,7 @@ material. They do not advertise real rentals or services.
 | Lab 4 | Simulated discovery, consent/invitation templates, personas, traceable backlog, acceptance criteria, and MVP planning. [Discovery package](docs/lab4/README.md), [project board](https://github.com/users/byteboss22/projects/2/views/1). No real outreach is claimed. |
 | Midterm | Approved local services, authenticated provider submissions, and client appointment requests with PostgreSQL RLS. [Requirements](docs/requirements.md), [setup](docs/midterm-setup.md), [security audit](docs/security-audit.md). |
 | Lab 5 | Persistent property/sponsor listings, authenticated draft creation, client inquiries, versioned migrations, and positive/negative authorization tests. [Implementation](docs/lab5/README.md), [ER diagram](docs/lab5/erd.md), [security matrix](docs/lab5/security-matrix.md). |
-| Lab 6 — this branch, PR pending merge | Deterministic contextual sponsor selection, visible disclosure, house fallback, safe click redirects, minimal impression events, and a three-property demonstration. [PR #23](https://github.com/byteboss22/neighborhood-listing-platform/pull/23), [policy](docs/lab6/policy.md), [runbook](docs/lab6/integration.md). |
+| Lab 6 — merged | Deterministic contextual sponsor selection, visible disclosure, house fallback, safe click redirects, minimal impression events, and a three-property demonstration. [PR #23](https://github.com/byteboss22/neighborhood-listing-platform/pull/23), [policy](docs/lab6/policy.md), [runbook](docs/lab6/integration.md). |
 
 The homepage displays approved database listings. Earlier Lab 3 examples remain
 available inside the collapsed **View sample data** section. Local services and
@@ -146,3 +146,11 @@ materials are archived under [docs/archive/eric-lab1](docs/archive/eric-lab1/REA
 [Illustration sources](docs/image-sources.md), the [Lab 2 integration record](docs/integration-lab2.md),
 and the [AI log](docs/ai-log.md) retain authorship and provenance. AI-assisted work
 is identified in the evidence; no teammate review, role rotation or approval is invented.
+
+## Release pipeline follow-up (this branch)
+
+[Release-gate setup and audit runbook](docs/release/runbook.md) documents the CI
+checks, read-only health/smoke contract, controlled failure evidence and staged
+promotion/rollback controller. Deployment automation remains disabled pending a
+separate Vercel test project and explicit GitHub/environment setup. Local/mock
+results are not a claim that a hosted rollback or mandatory branch rule exists.

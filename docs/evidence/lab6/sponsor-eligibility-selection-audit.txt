@@ -1,0 +1,181 @@
+Sponsor Eligibility & Selection Engine Audit
+Eric Juarez — CIS 3610
+Repository: https://github.com/byteboss22/neighborhood-listing-platform
+Original Lab 6 PR: https://github.com/byteboss22/neighborhood-listing-platform/pull/23
+Demo: https://neighborhood-listing-platform-puce.vercel.app/sponsor-demo
+
+1. SQL / DATABASE QUERY DEFINITION
+
+Source: supabase/migrations/20261125000000_lab6_sponsor_matching.sql
+Exact security-invoker view and property-scoped function:
+
+```sql
+CREATE VIEW public.sponsor_eligible_candidates WITH(security_invoker=true) AS
+SELECT c.sponsor_id,s.business_name,s.website_url,s.status,
+  (c.is_active AND s.is_active) AS active,c.placements,c.starts_at,c.ends_at,
+  c.priority,c.zip_codes,c.center_latitude,c.center_longitude,c.radius_miles
+FROM public.sponsor_campaigns c JOIN public.sponsors s USING(sponsor_id)
+WHERE c.is_active AND s.status='approved' AND s.is_active AND c.starts_at<=now() AND now()<c.ends_at;
+
+CREATE FUNCTION public.lab6_candidates_for_property(target_property_id text,target_placement text)
+RETURNS SETOF public.sponsor_eligible_candidates LANGUAGE sql STABLE SECURITY INVOKER
+SET search_path=pg_catalog AS $$
+  SELECT c.* FROM public.sponsor_eligible_candidates c JOIN public.properties p
+    ON p.property_id=target_property_id AND p.status='approved'
+  WHERE target_placement=ANY(c.placements) AND (
+    EXISTS(SELECT 1 FROM unnest(c.zip_codes) z WHERE split_part(z,'-',1)=split_part(p.zip_code,'-',1)) OR
+    (c.radius_miles IS NOT NULL AND p.sponsor_latitude IS NOT NULL AND p.sponsor_longitude IS NOT NULL AND
+      public.lab6_distance_miles(c.center_latitude,c.center_longitude,p.sponsor_latitude,p.sponsor_longitude)
+      <=c.radius_miles+least(1e-9,c.radius_miles*1e-9)))
+$$;
+```
+
+Annotations:
+- Administrative approval: s.status='approved' in the view (the database uses lowercase, not 'APPROVED'). Both the sponsor and campaign must be active. The property-scoped function also requires p.status='approved'.
+- Temporal validity: c.starts_at<=now() AND now()<c.ends_at. These are timezone-aware instants with an inclusive start and exclusive end, not inclusive CURRENT_DATE BETWEEN start_date AND end_date. This deliberate interval policy prevents a campaign displaying at its exact expiry; see docs/lab6/policy.md. It differs from the audit's illustrative date expression and is not claimed identical.
+- Spatial scope: property_id identifies a stored approved property's ZIP/location. Five-digit ZIP prefixes must match OR great-circle miles must be within radius plus a tightly bounded floating-point allowance. Geography is property context, not visitor location. Demo coordinates are fictional.
+- src/lib/sponsorRepository.ts calls this RPC with explicit public columns and applies status/active/placement/time filters again. Internal notes and owner data are not projected. The pure selector revalidates candidates before selecting.
+
+2. DETERMINISTIC TIE-BREAKING AND FALLBACK
+
+Exact selector from src/lib/selectSponsor.ts (distance helpers are in that same file):
+
+```ts
+export function selectSponsor(context: unknown, candidates: unknown): SponsorDecision {
+  const parsedContext = sponsorContextSchema.safeParse(context);
+  const parsedCandidates = sponsorCandidatesSchema.safeParse(candidates);
+  if (!parsedContext.success || !parsedCandidates.success) return house();
+  const ctx = parsedContext.data;
+  const rows = parsedCandidates.data;
+  if (new Set(rows.map((r) => r.sponsor_id)).size !== rows.length) return house();
+  const now = Date.parse(ctx.now);
+  const eligible = rows.flatMap((candidate) => {
+    if (candidate.status !== "approved" || !candidate.active || !candidate.placements.includes(ctx.placement)
+      || now < Date.parse(candidate.starts_at) || now >= Date.parse(candidate.ends_at)) return [];
+    const zipMatch = candidate.zip_codes.some((zip) => zip.slice(0, 5) === ctx.zip_code.slice(0, 5));
+    const radiusMatch = !!(candidate.coverage && ctx.location
+      && withinRadius(miles(candidate.coverage.center, ctx.location), candidate.coverage.radius_miles));
+    if (!zipMatch && !radiusMatch) return [];
+    return [{ candidate, matched_by: zipMatch ? "zip" as const : "radius" as const }];
+  });
+  eligible.sort((a, b) => b.candidate.priority - a.candidate.priority
+    || Number(b.matched_by === "zip") - Number(a.matched_by === "zip")
+    || (a.candidate.sponsor_id < b.candidate.sponsor_id ? -1 : a.candidate.sponsor_id > b.candidate.sponsor_id ? 1 : 0));
+  const selected = eligible[0];
+  return selected ? {
+    kind: "sponsor", sponsor_id: selected.candidate.sponsor_id,
+    business_name: selected.candidate.business_name, matched_by: selected.matched_by, disclosure: "Sponsored",
+  } : house();
+}
+```
+
+The supplied ZIP 90032 dataset does NOT define a single valid winner under the implemented contract. Tier and impression counts are not selector inputs; distance is an eligibility calculation, not a ranking field. The exercise omits numeric priority, coverage configuration, placement, exact timestamps and stable IDs. I cannot honestly claim that B or C wins from that dataset.
+
+Exact precedence in the existing code:
+1. Validate the complete strict context/candidate contract; invalid input or duplicate IDs returns a house message.
+2. Keep only approved, active candidates permitting the placement and active at the explicit clock.
+3. Keep candidates matching the property's ZIP prefix OR configured radius.
+4. Sort by numeric priority descending.
+5. For equal priorities, ZIP match precedes radius-only match.
+6. For equal priority/match type, sponsor_id ascending by code-point comparison wins.
+7. Empty eligibility returns {kind:"house", message:"Explore fictional listings and neighborhood information."}.
+
+Trace of the supplied A/B/C/D records:
+- D is Pending, so the production SQL view excludes D before selection, regardless of Platinum tier or small distance.
+- A/B/C are approved, but Active dates/approval alone do not prove placement or configured ZIP/radius eligibility. Their missing priorities also prevent ranking.
+- If the supplied descriptive objects are passed directly to selectSponsor, strict validation rejects them and returns the house message: no single sponsor renders.
+- An explicitly labeled illustrative normalization is tested: omit D as SQL does; give A/B/C numeric priority 1, active interval 2026-01-01 through 2027-01-01, property-card placement, ZIP coverage 90032, stable IDs sponsor-a/b/c and approved fictional URLs. Under THOSE assumptions, A wins on stable ID. Reversing candidate order still returns A. This is not an invented Silver/Gold mapping.
+- Passing a pending row directly into the pure candidate batch also fails the strict batch, since pending is not a supported candidate status. Production SQL prevents that row from reaching the selector; it is not silently normalized to approved.
+
+Instructor clarification needed: Does this audit require a tier/distance/impression policy beyond Lab 6's permitted documented deterministic tie-breaker? If so, specify the tier-to-priority mapping, precedence of nearest versus fewest impressions, radius/ZIP eligibility and final tie-breaker. No tier-based behavior is claimed or silently added.
+
+3. URL VALIDATION AND EXACT CLIENT ERRORS
+
+Exact runtime schema from src/schemas/listing.ts:
+
+```ts
+import { z } from "zod";
+
+const identifier = z.string().min(3).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const text = z.string().min(1).regex(/\S/, "Must include a non-whitespace character.");
+
+export const sponsorSchema = z.strictObject({
+  sponsor_id: identifier,
+  business_name: text.min(3),
+  website_url: z.string().regex(/^https:\/\/(?:[a-z0-9-]+\.)?example\.(?:com|org|net)\/?$/),
+});
+```
+
+The candidate schema extends sponsorSchema, so stored destinations pass this check before selection/redirect. Only fictional HTTPS example.com/org/net destinations (and the permitted subdomain form) pass. This is not a general-purpose live-business allowlist.
+
+The incoming click request accepts property_id, placement and sponsor_id only. A caller cannot supply a destination URL; the route loads and validates the current stored winner instead. Unexpected url fields fail strict request parsing before database access. This is stricter than sanitizing and using an arbitrary caller-supplied redirect.
+
+Executed unit tests (tests/lab6-audit.test.ts):
+
+```ts
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sponsorSchema } from "../src/schemas/listing";
+import { selectSponsor } from "../src/lib/selectSponsor";
+
+test("audit: fictional HTTPS destination passes; executable scheme and raw IP fail", () => {
+  const valid = { sponsor_id: "sponsor-a", business_name: "Sponsor A", website_url: "https://example.com" };
+  assert.equal(sponsorSchema.safeParse(valid).success, true);
+  for (const website_url of ["javascript:alert(1)", "http://example.com", "https://127.0.0.1", "http://"]) {
+    const invalid = sponsorSchema.safeParse({ ...valid, website_url });
+    assert.equal(invalid.success, false);
+    if (!invalid.success) assert.deepEqual(invalid.error.issues[0].path, ["website_url"]);
+  }
+});
+```
+
+Valid case: website_url='https://example.com' passes the schema. The tested GET /api/sponsor-click?property_id=maple-court-apartment&placement=property-card&sponsor_id=example-maintenance returns HTTP 303 with Location: https://example.com when the approved stored winner is valid.
+
+Unsafe incoming request: the same click request with &url=javascript%3Aalert(1) returns HTTP 400 with this exact JSON (asserted in tests/lab6-routes.test.ts):
+
+```json
+{"error":"Invalid sponsor link."}
+```
+
+Unsafe stored destination: the tested stored website_url='https://example.com@evil.invalid' fails the candidate schema; the route returns HTTP 503, no Location header, and this exact safe JSON (also asserted):
+
+```json
+{"error":"Service temporarily unavailable."}
+```
+
+Raw Zod issues for stored bad data are NOT exposed to the client. These schema and route tests are distinct layers; a Zod error object is not presented as an HTTP response.
+
+4. DISCLOSURE AND ACCESSIBILITY DOM AUDIT
+
+Source: src/components/SponsorPlacement.tsx. Each component instance declares const disclosureId = useId(); (useId is imported from React), so card and detail placements have separate disclosure associations. Exact render block:
+
+```tsx
+return <aside ref={region} aria-label={`Local information for ${propertyTitle}${placement === "property-detail" ? " — details" : ""}`} className="mt-5 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+    {state === "loading" ? <p role="status">Loading local sponsor…</p>
+      : state === "error" ? <p role="status">Local sponsor information is temporarily unavailable.</p>
+      : state.kind === "house" ? <p>{state.message}</p>
+      : <>
+        <p id={disclosureId} className="text-sm font-semibold uppercase tracking-wide">Sponsored</p>
+        <p className="mt-2 font-semibold">{state.business_name}</p>
+        <a className="mt-2 inline-block underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
+          aria-describedby={disclosureId}
+          rel="noreferrer" href={`/api/sponsor-click?${new URLSearchParams({ property_id: propertyId, placement, sponsor_id: state.sponsor_id })}`}>
+          Visit {state.business_name}
+        </a>
+      </>}
+  </aside>;
+}
+```
+
+Annotations:
+- The visible paragraph with id={disclosureId} contains Sponsored; CSS presents it uppercase adjacent to the sponsor name and link.
+- aria-describedby={disclosureId} associates that same visible disclosure with the link. Assistive technology receives an accessible description of Sponsored before link activation. The link keeps its descriptive Visit <business> name.
+- The aside has a property-specific aria-label; the detail placement adds a details suffix. The aside label supplies page context; aria-describedby supplies the commercial description.
+- focus-visible styles provide a visible keyboard outline, and a native anchor supports keyboard activation. Loading/errors use role=status; the house message has no sponsor link.
+- The browser test asserts toHaveAccessibleDescription("Sponsored"), the actual ID association, keyboard focus/outline and zero automated axe violations. This is a DOM/automated audit, not a claim of manual testing with every screen reader or a legal compliance certification.
+
+VALIDATION AND STATUS
+
+Full-suite, focused URL/trace tests, lint, production build/TypeScript and compiled-browser results are recorded separately with this change. Original Lab 6 baseline was 76 tests; the new audit adds two focused tests. The disclosure association is a follow-up branch change and is not described as deployed until its PR merges and deploys. The tier policy remains unchanged and the instructor question is explicit.
+
+Observed follow-up results: 78/78 full tests, 28/28 focused Lab 6 tests, 10/10 production-browser tests, lint and production build/TypeScript passed. Evidence: docs/evidence/lab6/audit-validation-2026-12-01.json.

@@ -4,3 +4,6 @@ docs/evidence/lab6/*/regression-*.txt -whitespace
 docs/evidence/lab6/integration/build-results.txt -whitespace
 # Preserve redacted execution transcripts, including node:test spacing.
 docs/evidence/lab5/integration/*.txt -whitespace
+
+# Preserve redacted controlled-failure transcripts.
+docs/evidence/release/blocked-*.txt -whitespace

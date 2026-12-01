@@ -64,6 +64,9 @@ test("Lab 6 actual routes use scoped public query, approved-record redirect and 
         assert.equal((await placement(get(`sponsor-placement?${query}${extra}`))).status, 400);
       }
       assert.equal((await click(get(`sponsor-click?${query}&sponsor_id=example-maintenance&url=https://evil.invalid`))).status, 400);
+      const unsafeInput = await click(get(`sponsor-click?${query}&sponsor_id=example-maintenance&url=javascript%3Aalert(1)`));
+      assert.equal(unsafeInput.status, 400);
+      assert.deepEqual(await unsafeInput.json(), { error: "Invalid sponsor link." });
       assert.equal(requests, before);
     });
     await t.test("click re-resolves approved stored URL; changed/ineligible/unsafe records do not redirect", async () => {
@@ -79,6 +82,7 @@ test("Lab 6 actual routes use scoped public query, approved-record redirect and 
       const unsafe = await click(get(`sponsor-click?${query}&sponsor_id=example-maintenance`));
       assert.equal(unsafe.status, 503);
       assert.equal(unsafe.headers.get("location"), null);
+      assert.deepEqual(await unsafe.json(), { error: "Service temporarily unavailable." });
       rows = [candidate];
     });
     await t.test("impression allows only minimal validated event, rechecks winner and never echoes fields", async () => {
