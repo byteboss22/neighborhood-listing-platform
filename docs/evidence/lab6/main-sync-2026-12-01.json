@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-01",
+  "main_integrated": "601fbc39ae2b6d6710c9c4a7acd9fdc60dfd35df",
+  "branch": "feature/sponsor-matching",
+  "unit_database_api_tests": {
+    "passed": 76,
+    "failed": 0
+  },
+  "production_browser_tests": {
+    "passed": 10,
+    "failed": 0,
+    "external_http": "mocked"
+  },
+  "lint": "passed",
+  "production_build_with_typescript": "passed",
+  "schema_check": "passed",
+  "fictional_data_validation": {
+    "properties": 5,
+    "sponsors": 3,
+    "relationships": 6
+  },
+  "selector_demo": "ZIP, radius and house outcomes observed",
+  "explain": "Actual isolated PGlite, all four migrations; query-plan.json refreshed",
+  "live_lab6_database": "not applied or verified",
+  "attribution": "Eric solo work with AI assistance; no instructor-approved reassignment claimed"
+}

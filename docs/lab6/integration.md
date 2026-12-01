@@ -1,19 +1,21 @@
 # Lab 6 integration contract and development runbook
 
-Local implementation November 25, 2026. Checkpoint 4e4bc1d preserves the reviewed
-selector. Commit ac17c67 merges Lab 5 b07575c into this feature branch ONLY as a
-prerequisite; that does not approve Lab 5, modify Grace's work or promote it to main.
-Future Grace fixes must be merged deliberately. No branch was pushed by this task.
+Updated December 1, 2026: main 601fbc3 is merged into this feature branch,
+including Grace's reviewed Lab 5 contribution, forward privacy correction and
+homepage sample disclosure. Historical November 25 evidence is preserved.
+No live Lab 6 migration, seed or deployment is claimed.
 
 ## Dedicated development setup
 
 1. Use a clean dedicated development Supabase project. Never use the existing
    production project for classroom fixtures. Supabase supplies Auth/API roles;
    PGlite test stubs are isolated test fixtures, never a deployable migration.
-2. Apply the three versioned migrations in order: midterm 20261029140000,
-   Lab 5 20261123000000, then Lab 6 20261125000000. Review prerequisite policies
-   and Grace's eventual feedback before hosted application. No live migration
-   has been performed here.
+2. Apply all four versioned migrations to a clean database in filename order:
+   midterm 20261029140000, Lab 5 20261123000000, Lab 6 20261125000000,
+   then Lab 5 privacy correction 20261201000000. If Lab 5 and its correction
+   are already applied, review the existing schema and apply only the new Lab 6
+   migration; do not recreate populated tables. No live Lab 6 application has
+   been performed here.
 3. Provision fictional owner/client/admin Auth accounts and protected profiles
    through trusted operator tooling. Use the Lab 5 SQL generator and inspect/apply
    only in that development project with existing owner/admin UUID parameters.

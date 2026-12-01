@@ -9,7 +9,7 @@ try {
   const clock = new Date().toISOString();
   const plan = await db.query(`EXPLAIN (ANALYZE, FORMAT JSON) ${query}`, [clock]);
   await mkdir("docs/evidence/lab6", { recursive: true });
-  await writeFile("docs/evidence/lab6/query-plan.json", JSON.stringify({ scope: "Actual in-memory PGlite, three migrations, five fictional properties/three sponsors/two campaigns, anonymous role. Not a hosted/production benchmark.", query, parameters: [clock], plan: plan.rows, index_decision: "No additional performance indexes added; only required primary keys and prerequisite indexes. Reassess with representative data before production optimization." }, null, 2) + "\n");
+  await writeFile("docs/evidence/lab6/query-plan.json", JSON.stringify({ scope: "Actual in-memory PGlite, four migrations, five fictional properties/three sponsors/two campaigns, anonymous role. Not a hosted/production benchmark.", query, parameters: [clock], plan: plan.rows, index_decision: "No additional performance indexes added; only required primary keys and prerequisite indexes. Reassess with representative data before production optimization." }, null, 2) + "\n");
   console.log("Saved actual anonymous EXPLAIN ANALYZE to docs/evidence/lab6/query-plan.json");
 } finally { await db.close(); }
 

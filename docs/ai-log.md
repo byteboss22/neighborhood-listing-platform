@@ -637,3 +637,5 @@ Verification: lint passed; production build including TypeScript passed; all 8 c
 ### Lab 6 main synchronization — December 1, 2026
 
 Eric requested updating the Lab 6 base to current main and reconfirmed solo work due to his assigned partner’s unavailability. Codex merged main 601fbc3 into feature/sponsor-matching, preserving both sides of the documentation conflicts, Grace’s original Lab 5 commits and the collapsed sample homepage. Lab 6’s isolated database bootstrap now also applies the forward Lab 5 privacy migration. No existing review output, pair participation or instructor approval is fabricated. Hosted Lab 6 migration/seed and final deployment remain pending.
+
+Refresh verification observed: 76 tests, 10 production-browser tests, lint, production build/TypeScript, schema consistency and data validation passed. Demo ZIP/radius/house decisions and isolated EXPLAIN reran successfully. See docs/evidence/lab6/main-sync-2026-12-01.json. Hosted Lab 6 remains pending.

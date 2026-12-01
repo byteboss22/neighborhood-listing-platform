@@ -44,3 +44,11 @@ No env is needed for isolated tests/demo/EXPLAIN. Real UI data requires the
 separately configured development project; no sample fallback hides an outage.
 Campaign activation and public property geography are trusted operator data,
 not owner-submitted paid claims. No real geographic dataset is represented.
+
+## December 1 refresh verification
+
+[Current main-sync evidence](../evidence/lab6/main-sync-2026-12-01.json):
+76 unit/database/API tests and 10 production-browser tests passed; lint, production
+build with TypeScript, schema consistency and fixture validation passed. The
+selector demo again produced ZIP/radius/house outcomes and actual isolated SQL
+EXPLAIN was refreshed with all four migrations. No hosted Lab 6 result is claimed.
