@@ -146,3 +146,11 @@ materials are archived under [docs/archive/eric-lab1](docs/archive/eric-lab1/REA
 [Illustration sources](docs/image-sources.md), the [Lab 2 integration record](docs/integration-lab2.md),
 and the [AI log](docs/ai-log.md) retain authorship and provenance. AI-assisted work
 is identified in the evidence; no teammate review, role rotation or approval is invented.
+
+## Release pipeline follow-up (this branch)
+
+[Release-gate setup and audit runbook](docs/release/runbook.md) documents the CI
+checks, read-only health/smoke contract, controlled failure evidence and staged
+promotion/rollback controller. Deployment automation remains disabled pending a
+separate Vercel test project and explicit GitHub/environment setup. Local/mock
+results are not a claim that a hosted rollback or mandatory branch rule exists.

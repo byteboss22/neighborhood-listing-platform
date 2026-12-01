@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01",
+  "branch": "feature/release-gates",
+  "deployment_automation": "disabled; no test project configured; no production setting changed",
+  "full_tests": {
+    "passed": 81,
+    "failed": 0
+  },
+  "production_browser_tests": {
+    "passed": 10,
+    "failed": 0,
+    "external_http": "mocked"
+  },
+  "focused_a11y_tests": 4,
+  "focused_flow_tests": 3,
+  "lint": "passed",
+  "production_build_with_typescript": "passed",
+  "isolated_migration_tests": 2,
+  "rls_matrix": "passed",
+  "github_workflow_lint": "actionlint 1.7.12, passed (shellcheck integration disabled; shell steps not independently shellcheck-audited)",
+  "credential_history_browser_scan": "0 pattern findings; blank .env.example filename allowlist, contents scanned",
+  "live_smoke": {
+    "result": "passed",
+    "context": "local compiled worktree server with real anonymous hosted Supabase reads",
+    "properties": 5,
+    "decisions": [
+      "sponsor",
+      "sponsor",
+      "house"
+    ],
+    "commit_marker": "a26a2006f4090dac5606aec1d4f48cd169a65453",
+    "marker_limit": "runtime test marker/reference only; not a claim that worktree changes were deployed under that Git SHA"
+  },
+  "failure_rehearsal": "8 controlled isolated/mock probes passed; not a production outage",
+  "fresh_actual_supabase": "pending CI; local Docker daemon unavailable",
+  "real_vercel_rollout_rollback": "not run; disabled",
+  "branch_protection_and_vercel_git_bypass": "manual setup pending"
+}

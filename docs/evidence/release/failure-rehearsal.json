@@ -1,0 +1,50 @@
+{
+  "recorded_at": "2026-12-01T18:57:26.455Z",
+  "probes": [
+    {
+      "gate": "build-types",
+      "exit": 2,
+      "scope": "intentional isolated negative fixture, not a production incident"
+    },
+    {
+      "gate": "unit",
+      "exit": 1,
+      "scope": "intentional isolated negative fixture, not a production incident"
+    },
+    {
+      "gate": "migration",
+      "exit": 1,
+      "scope": "intentional isolated negative fixture, not a production incident"
+    },
+    {
+      "gate": "rls",
+      "exit": 1,
+      "scope": "intentional isolated negative fixture, not a production incident"
+    },
+    {
+      "gate": "a11y",
+      "exit": 1,
+      "scope": "intentional isolated negative fixture, not a production incident"
+    },
+    {
+      "gate": "flow",
+      "exit": 1,
+      "scope": "intentional isolated negative fixture, not a production incident"
+    },
+    {
+      "gate": "smoke",
+      "failure": "SMOKE_HTTP_503",
+      "scope": "injected HTTP 503; no live request"
+    },
+    {
+      "gate": "rollback",
+      "failure": "RELEASE_FAILED_ROLLED_BACK",
+      "events": [
+        "PRE_PROMOTION_PASSED",
+        "POST_PROMOTION_FAILED",
+        "ROLLBACK_RECOVERY_VERIFIED"
+      ],
+      "scope": "mock hosting adapter, not a Vercel routing change"
+    }
+  ]
+}

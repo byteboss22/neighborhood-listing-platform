@@ -1,0 +1,56 @@
+name: Controlled release rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      stable_url:
+        description: Immutable known-good production deployment URL in the separate test project
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: controlled-release-rehearsal
+  cancel-in-progress: false
+jobs:
+  gates:
+    if: github.ref == 'refs/heads/main' && vars.RELEASE_AUTOMATION_ENABLED == 'true'
+    uses: ./.github/workflows/ci.yml
+  release:
+    name: Staged smoke promotion and rollback
+    needs: gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: release-rehearsal
+    env:
+      RELEASE_AUTOMATION_ENABLED: ${{ vars.RELEASE_AUTOMATION_ENABLED }}
+      RELEASE_GIT_AUTO_DEPLOY_DISABLED: ${{ vars.RELEASE_GIT_AUTO_DEPLOY_DISABLED }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      RELEASE_PRODUCTION_URL: ${{ vars.RELEASE_PRODUCTION_URL }}
+      RELEASE_STABLE_URL: ${{ inputs.stable_url }}
+      SMOKE_EXPECTED_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --global vercel@68.0.0
+      - name: Stage production-target build without moving domains
+        id: stage
+        run: node scripts/release/stage.mjs
+      - name: Gates 7 and 8 smoke promote or restore known-good deployment
+        env:
+          RELEASE_CANDIDATE_URL: ${{ steps.stage.outputs.candidate_url }}
+        run: |
+          mkdir -p release-evidence
+          set -o pipefail
+          npm run release:rollout 2>&1 | tee release-evidence/rollout.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: release-rehearsal-${{ github.sha }}
+          path: release-evidence/
+          retention-days: 14

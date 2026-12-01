@@ -36,7 +36,7 @@ files = git("ls-files", "--cached", "--others", "--exclude-standard", "-z").deco
 for name in filter(None, files):
     file = root / name
     if file.is_file():
-        if file.name.startswith(".env"):
+        if file.name.startswith(".env") and file.name != ".env.example":
             findings.append((name, "environment-file-in-git-file-list"))
         inspect(file.read_bytes(), name)
 
@@ -54,7 +54,7 @@ try:
         if header[1] == "blob":
             blob_count += 1
             inspect(data, f"history:{oid}:{name}")
-            if pathlib.PurePosixPath(name).name.startswith(".env"):
+            if pathlib.PurePosixPath(name).name.startswith(".env") and pathlib.PurePosixPath(name).name != ".env.example":
                 findings.append((f"history:{oid}:{name}", "historical-environment-file"))
 finally:
     proc.stdin.close()
