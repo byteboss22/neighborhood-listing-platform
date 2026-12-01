@@ -177,3 +177,11 @@ not a claim about a deployed production SHA.
 The repository version retains redacted source paths. No actual hosting rollback,
 mandatory GitHub ruleset or fresh local Supabase stack pass is claimed by this
 initial evidence. Fresh-stack CI results must be checked independently.
+
+The first [GitHub run](https://github.com/byteboss22/neighborhood-listing-platform/actions/runs/46721030100)
+completed the **Fresh Supabase migrations** job successfully against commit
+3906edb, independently of local PGlite evidence. This does not apply migrations to
+the class database. Its Node-20 action-runtime deprecation notice prompted updating
+the action pins to verified official v7 releases that use Node 24; latest-head CI
+must be checked again after that workflow update. Application checks still use
+Node 22, matching the documented supported version.
